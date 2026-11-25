@@ -110,6 +110,9 @@ export const agentCommandRegistry: AgentCommandInfo[] = [
   fromTool('hooks.import-cancel', 'reelsfarm hooks import-cancel --job-id <id>', 'Cancel a hook clip import.', 'reelsfarm_cancel_hook_clip_import', {
     requiredFlags: ['--job-id'], optionalFlags: ['--yes', '--dry-run'], destructive: true, examples: ['reelsfarm hooks import-cancel --job-id job_123 --agent'],
   }),
+  fromTool('videos.examples', 'reelsfarm videos examples [--request <text>]', 'Show the example clips of every Look, Shots choice and camera move. Free on every account.', 'reelsfarm_show_video_examples', {
+    optionalFlags: ['--request'], examples: ['reelsfarm videos examples --agent'],
+  }),
   fromTool('videos.list', 'reelsfarm videos list [--category <category>] [--source-type <type>] [--limit <n>]', 'List completed library videos with the total matching count.', 'reelsfarm_list_videos', {
     optionalFlags: ['--limit', '--cursor', '--source-type', '--category'], examples: ['reelsfarm videos list --category people --agent'],
   }),
@@ -154,6 +157,9 @@ export const agentCommandRegistry: AgentCommandInfo[] = [
     optionalFlags: ['--wait', '--yes', '--dry-run'],
     examples: ['reelsfarm slideshows export-video --slideshow-id sl_123 --agent'],
   }),
+  fromTool('slideshows.templates', 'reelsfarm slideshows templates --request <text> [--topic <topic>] [--promotes <promotes>] [--niche <niche>] [--count <n>] [--exclude <ids>]', 'Find proven TikTok photo slideshows from the template library that fit a request. Free on every account.', 'reelsfarm_find_slideshow_templates', {
+    requiredFlags: ['--request'], optionalFlags: ['--topic', '--promotes', '--niche', '--count', '--exclude'], examples: ['reelsfarm slideshows templates --request "a slideshow for my acne serum" --topic "acne serum" --promotes product --agent'],
+  }),
   fromTool('slideshows.recreate', 'reelsfarm slideshows recreate --tiktok-url <url> [--product-context-id <id>] [--instructions <text>] [--effort <effort>]', 'Prepare or run a Recreate of a public TikTok photo slideshow as a draft.', 'reelsfarm_prepare_recreate_slideshow', {
     requiredFlags: ['--tiktok-url'],
     optionalFlags: ['--product-context-id', '--instructions', '--effort', '--wait', '--yes', '--dry-run'],
@@ -191,6 +197,9 @@ export const agentCommandRegistry: AgentCommandInfo[] = [
   }),
   fromTool('image-generations.active', 'reelsfarm image-generations active', 'List active avatar and product-scene conversation turns.', 'reelsfarm_list_active_image_generation_jobs', {
     examples: ['reelsfarm image-generations active --agent'],
+  }),
+  fromTool('image-generations.examples', 'reelsfarm image-generations examples --request <text> [--topic <topic>] [--kind <kind>] [--count <n>] [--exclude <ids>]', 'Show example product, people or infographic images, plus community photos for slides. Free on every account.', 'reelsfarm_find_image_examples', {
+    requiredFlags: ['--request'], optionalFlags: ['--topic', '--kind', '--count', '--exclude'], examples: ['reelsfarm image-generations examples --request "product photos for my candle brand" --kind product --agent'],
   }),
   fromTool('image-generations.templates', 'reelsfarm image-generations templates [--category <category>]', 'List Product and Infographics image templates with their briefs and settings.', 'reelsfarm_list_image_templates', {
     optionalFlags: ['--category'], examples: ['reelsfarm image-generations templates --category product --agent'],

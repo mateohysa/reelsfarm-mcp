@@ -3,7 +3,7 @@ import { getConfirmationToolName, toolManifest, toolNames } from '../../src/gene
 
 describe('tool manifest', () => {
   it('tracks the current ReelsFarm MCP tool catalog', () => {
-    expect(toolNames).toHaveLength(177);
+    expect(toolNames).toHaveLength(180);
     expect(toolNames).toContain('reelsfarm_get_operation');
     expect(toolNames).toContain('reelsfarm_get_generated_hook_status');
     expect(toolNames).toContain('reelsfarm_get_image_generation_conversation');
@@ -45,6 +45,14 @@ describe('tool manifest', () => {
     expect(byName.get('reelsfarm_validate_caption')?.readOnly).toBe(true);
     expect(byName.get('reelsfarm_preflight_publishing')?.readOnly).toBe(true);
     expect(byName.get('reelsfarm_import_media_from_url')?.readOnly).toBe(false);
+  });
+
+  it('marks the free example tools as read-only', () => {
+    const byName = new Map(toolManifest.map((tool) => [tool.name, tool]));
+
+    for (const name of ['reelsfarm_find_slideshow_templates', 'reelsfarm_find_image_examples', 'reelsfarm_show_video_examples'] as const) {
+      expect(byName.get(name)).toMatchObject({ readOnly: true, destructive: false, prepare: false, confirmation: false });
+    }
   });
 
   it('classifies the Videos workbench and image template tools', () => {

@@ -81,6 +81,19 @@ describe('generation conversation contracts', () => {
     });
   });
 
+  it('sends the free example requests to their tools', async () => {
+    const { context, calls } = createContext({ templates: [], examples: [], groups: [] });
+    await new SlideshowsDomain(context).findTemplates({ request: 'a slideshow for my acne serum', topic: 'acne serum', promotes: 'product', niche: 'skincare', count: 3, exclude: ['0123456789abcdef0123'] });
+    await new ImageGenerationsDomain(context).findExamples({ request: 'product photos for my candle brand', kind: 'product' });
+    await new VideosDomain(context).examples();
+
+    expect(calls).toEqual([
+      { name: 'reelsfarm_find_slideshow_templates', args: { request: 'a slideshow for my acne serum', topic: 'acne serum', promotes: 'product', niche: 'skincare', count: 3, exclude: ['0123456789abcdef0123'] } },
+      { name: 'reelsfarm_find_image_examples', args: { request: 'product photos for my candle brand', kind: 'product' } },
+      { name: 'reelsfarm_show_video_examples', args: {} },
+    ]);
+  });
+
   it('lists Product and Infographics image templates', async () => {
     const { context, calls } = createContext({ templates: [], peopleTemplate: {} });
     await new ImageGenerationsDomain(context).listTemplates({ category: 'product' });
