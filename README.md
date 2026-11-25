@@ -8,8 +8,8 @@ Typed TypeScript SDK and CLI for the ReelsFarm MCP server.
 
 ## Version 3.11
 
-SDK `3.17.0` matches ReelsFarm MCP server `3.17.0` and contract
-`2026-11-16.1`. It tracks all 177 public tools. Mutation and generation results
+SDK `3.18.0` matches ReelsFarm MCP server `3.18.0` and contract
+`2026-11-25.1`. It tracks all 180 public tools. Mutation and generation results
 include explicit ReelsFarm provenance, execution state, and an `assetCreated`
 completion signal.
 
@@ -215,6 +215,23 @@ workbench. Another request fails with code `VIDEO_JOB_IN_PROGRESS` and
 names the active job. Wait for that job to finish, then retry with a new
 idempotency key. For an avatar-led hook clip, use `rf.hooks.generate(...)`.
 
+## Free examples
+
+Three read tools show what ReelsFarm makes. They work on every account, also
+without a plan or credits:
+
+    const { templates } = await rf.slideshows.findTemplates({ request: 'a slideshow for my acne serum', topic: 'acne serum', promotes: 'product' });
+    const images = await rf.imageGenerations.findExamples({ request: 'product photos for my candle brand', kind: 'product' });
+    const { groups } = await rf.videos.examples();
+
+`findTemplates` finds proven TikTok photo slideshows from the template library;
+pass a template's `slideshowIdeaId` to `rf.slideshows.recreate(...)` to make
+one for a product (that needs a plan). `findExamples` returns product, people
+or infographic examples and one community photo collection; storage links in it
+last 7 days. `examples()` returns the clips of every Look, Shots choice and
+camera move, each with the `generateVideo(...)` field and value of its style.
+Pass the IDs already shown as `exclude` to get new templates or images.
+
 ## Image templates
 
 `rf.imageGenerations.listTemplates({ category })` returns the Product and
@@ -390,7 +407,7 @@ endpoint. The CLI also accepts `--allow-insecure-http`.
 
 The checked-in tool manifest reflects the current discoverable ReelsFarm MCP
 surface. Dashboard-only credential, webhook, and permanent-delete tools stay
-out of the public SDK catalog. The manifest check compares the 177 public SDK
+out of the public SDK catalog. The manifest check compares the 180 public SDK
 tools with the app's generated public tool reference, and the release and
 contract versions with the app MCP server, when both repositories are adjacent. Use
 npm run generate:tools against an authenticated MCP endpoint when the server

@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.18.0 - 2026-11-26
+
+- Match server 3.18.0 and contract `2026-11-25.1`, with 180 tools.
+- Free examples (server 3.18), read tools that work on every account without a
+  plan or credits:
+  - `rf.slideshows.findTemplates({ request, topic, promotes, niche, count, exclude })`
+    finds proven TikTok photo slideshows from the template library
+    (`reelsfarm_find_slideshow_templates`). Pass a template's `slideshowIdeaId`
+    to `rf.slideshows.recreate(...)`.
+  - `rf.imageGenerations.findExamples({ request, topic, kind, count, exclude })`
+    returns product, people or infographic examples and one community photo
+    collection (`reelsfarm_find_image_examples`). Storage links last 7 days.
+  - `rf.videos.examples()` returns the clips of every Look, Shots choice and
+    camera move, with each style's `generateVideo(...)` field and value
+    (`reelsfarm_show_video_examples`).
+- CLI: `slideshows templates`, `image-generations examples` and
+  `videos examples`. `--exclude id1,id2` leaves out examples already shown.
+- Without a plan, the "needs a plan" answer of a slideshow, image or video tool
+  now asks to show the matching examples first.
+
 ## 3.17.0 - 2026-11-17
 
 - Match server 3.17.0 and contract `2026-11-16.1`. The 177 tool names are

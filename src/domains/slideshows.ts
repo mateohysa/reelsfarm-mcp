@@ -83,7 +83,57 @@ export interface SlideshowFormatParams extends MutationOptions {
   publishRules?: AutomationPublishRules | null;
 }
 
+/** What the user promotes, for reelsfarm_find_slideshow_templates. */
+export type SlideshowTemplatePromotion = 'product' | 'app' | 'audience';
+
+/** The Slideshow Ideas library niches that reelsfarm_find_slideshow_templates accepts. */
+export type SlideshowTemplateNiche =
+  | 'self-improvement' | 'relationships' | 'mental-health' | 'studytok' | 'creator-growth' | 'wellness'
+  | 'feminine-lifestyle' | 'dating' | 'fitness' | 'skincare' | 'career' | 'fashion' | 'spirituality' | 'booktok'
+  | 'marketing' | 'interior-design' | 'healthy-eating' | 'entertainment' | 'clean-girl' | 'productivity'
+  | 'mens-lifestyle' | 'mom-life' | 'hair-care';
+
+export interface FindSlideshowTemplatesParams {
+  /** What the user asked for, in their own words. */
+  request: string;
+  /** The subject in 2 to 6 English words, such as "acne serum". */
+  topic?: string;
+  promotes?: SlideshowTemplatePromotion;
+  niche?: SlideshowTemplateNiche;
+  /** 1 to 5, default 3. */
+  count?: number;
+  /** slideshowIdeaIds already shown, so a second call gives new templates. */
+  exclude?: string[];
+}
+
+/** A proven TikTok photo slideshow from the template library. Pass its slideshowIdeaId to recreate(...). */
+export interface SlideshowTemplate extends JsonObject {
+  slideshowIdeaId: string;
+  title: string;
+  creator: string;
+  niche: { slug: string; name: string } | null;
+  slideCount: number;
+  aspectRatio: '9:16' | '4:5' | '3:4' | '1:1';
+  views: number | null;
+  slides: Array<{ url: string; width: number; height: number }>;
+}
+
+export interface SlideshowTemplateSearchResult extends JsonObject {
+  templates: SlideshowTemplate[];
+  note: string;
+  /** True when the account needs a plan to make one of these. */
+  planRequiredToCreate: boolean;
+  searchedBy: 'meaning' | 'words';
+}
+
 export class SlideshowsDomain extends DomainBase {
+  /**
+   * Find proven TikTok photo slideshows from the template library that fit a request (server 3.18). Free on every
+   * account, without a plan or credits.
+   */
+  findTemplates(params: FindSlideshowTemplatesParams): Promise<SlideshowTemplateSearchResult> {
+    return this.call<SlideshowTemplateSearchResult>('reelsfarm_find_slideshow_templates', params as unknown as JsonObject);
+  }
   list(options: PageOptions & { status?: 'DRAFT' | 'EXPORTED' } = {}): Promise<SlideshowListResult> {
     return this.call<SlideshowListResult>('reelsfarm_list_slideshows', options as JsonObject);
   }

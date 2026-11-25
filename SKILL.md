@@ -4,7 +4,7 @@ Use the `reelsfarm` CLI to create, manage, schedule, and publish ReelsFarm UGC
 content from an AI agent. The CLI is designed for universal shell-capable agents
 such as Codex, Claude Code, OpenClaw, and similar local assistants.
 
-This skill targets SDK and server `3.17.0` with MCP contract `2026-11-16.1`.
+This skill targets SDK and server `3.18.0` with MCP contract `2026-11-25.1`.
 
 ## Install and Auth
 
@@ -194,6 +194,18 @@ One video job runs at a time per account across hooks and the Videos
 workbench. The error code `VIDEO_JOB_IN_PROGRESS` names the active job.
 Poll that job until it finishes, then run the command again. Do not start a
 replacement while the job is still running.
+
+Show free examples, which work without a plan or credits:
+
+```bash
+reelsfarm slideshows templates --request "a slideshow for my acne serum" --topic "acne serum" --promotes product --agent
+reelsfarm image-generations examples --request "product photos for my candle brand" --kind product --agent
+reelsfarm videos examples --agent
+```
+
+When a command answers that the account needs a plan, show the matching
+examples once and say that making one needs a plan. Pass the IDs already shown
+with `--exclude id1,id2` to get new ones.
 
 Use Product and Infographics image templates:
 

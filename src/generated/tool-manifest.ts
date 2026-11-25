@@ -16,6 +16,7 @@ export const toolNames = [
   'reelsfarm_list_avatars',
   'reelsfarm_list_avatar_templates',
   'reelsfarm_list_image_templates',
+  'reelsfarm_find_image_examples',
   'reelsfarm_list_characters',
   'reelsfarm_prepare_save_character',
   'reelsfarm_list_gallery',
@@ -94,6 +95,7 @@ export const toolNames = [
   'reelsfarm_list_slideshows',
   'reelsfarm_get_slideshow',
   'reelsfarm_create_slideshow',
+  'reelsfarm_find_slideshow_templates',
   'reelsfarm_prepare_recreate_slideshow',
   'reelsfarm_get_recreate_slideshow_job_status',
   'reelsfarm_search_photos',
@@ -120,6 +122,7 @@ export const toolNames = [
   'reelsfarm_get_generation_pricing',
   'reelsfarm_prepare_generate_ugc_video',
   'reelsfarm_prepare_generate_hook',
+  'reelsfarm_show_video_examples',
   'reelsfarm_prepare_generate_video',
   'reelsfarm_prepare_import_hook_clips',
   'reelsfarm_prepare_ai_clone_job',
@@ -219,6 +222,10 @@ const destructiveTools = new Set<string>([
 ]);
 
 const readOnlyTools = new Set<string>([
+  // Free examples (server 3.18): no plan or credits needed.
+  'reelsfarm_find_slideshow_templates',
+  'reelsfarm_find_image_examples',
+  'reelsfarm_show_video_examples',
   'reelsfarm_search_assets',
   'reelsfarm_validate_caption',
   'reelsfarm_suggest_product_context_from_url',

@@ -84,7 +84,55 @@ export interface ImageTemplateList extends JsonObject {
   peopleTemplate: PeopleImageTemplate;
 }
 
+/** The kind of example image: people (avatars), product photos or infographics. */
+export type ImageExampleKind = 'people' | 'product' | 'infographic';
+
+export interface FindImageExamplesParams {
+  /** What the user asked for, in their own words. */
+  request: string;
+  /** The subject in 2 to 6 English words. */
+  topic?: string;
+  /** Omit it to let the server guess from the request. */
+  kind?: ImageExampleKind;
+  /** 1 to 8, default 6. */
+  count?: number;
+  /** Example and photo ids already shown, so a second call gives new ones. */
+  exclude?: string[];
+}
+
+export interface ImageExample extends JsonObject {
+  id: string;
+  title: string;
+  kind: ImageExampleKind;
+  /** A website file, or a storage link that lasts 7 days. */
+  imageUrl: string;
+  width: number | null;
+  height: number | null;
+}
+
+export interface ImageExamplesResult extends JsonObject {
+  kind: ImageExampleKind;
+  examples: ImageExample[];
+  /** One community photo collection that slides can use, or null. Links last 7 days. */
+  communityPhotos: {
+    collectionId: string;
+    name: string;
+    photos: Array<{ id: string; url: string; width: number | null; height: number | null }>;
+  } | null;
+  note: string;
+  planRequiredToCreate: boolean;
+}
+
 export class ImageGenerationsDomain extends DomainBase {
+  /**
+   * Example images of what ReelsFarm makes (server 3.18): product and infographic examples from the Images
+   * templates, or people photos from the avatar templates, plus one community photo collection. Free on every
+   * account, without a plan or credits.
+   */
+  findExamples(params: FindImageExamplesParams): Promise<ImageExamplesResult> {
+    return this.call<ImageExamplesResult>('reelsfarm_find_image_examples', params as unknown as JsonObject);
+  }
+
   /** List the Product and Infographics templates from the dashboard Images workbench. */
   listTemplates(options: { category?: ImageTemplateCategory } = {}): Promise<ImageTemplateList> {
     return this.call<ImageTemplateList>('reelsfarm_list_image_templates', options);

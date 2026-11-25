@@ -1,9 +1,18 @@
-# ReelsFarm MCP 3.17 migration
+# ReelsFarm MCP 3.18 migration
 
-SDK `3.17.0` requires ReelsFarm MCP contract `2026-11-16.1`. Tool names are
-unchanged, and code written for 3.14 needs no changes. The additions are in
-`CHANGELOG.md`: App Store products, `gpt-image-2.6`, and Seedance 2.5
-`resolution` and `quality`. Account lists no longer carry `managed`.
+SDK `3.18.0` requires ReelsFarm MCP contract `2026-11-25.1`. Code written for
+3.17 needs no changes. The server adds three read tools, so update the SDK
+before or with a 3.18 server: a 3.17 client with `validateToolSurface: 'throw'`
+refuses to connect to a server that lists tools it does not know. The new
+methods are `rf.slideshows.findTemplates(...)`,
+`rf.imageGenerations.findExamples(...)` and `rf.videos.examples()`.
+
+## From 3.14 to 3.17
+
+Tool names are unchanged, and code written for 3.14 needs no changes. The
+additions are in `CHANGELOG.md`: App Store products, `gpt-image-2.6`, and
+Seedance 2.5 `resolution` and `quality`. Account lists no longer carry
+`managed`.
 
 ## From 3.11 to 3.14
 

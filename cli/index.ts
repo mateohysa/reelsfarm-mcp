@@ -279,6 +279,12 @@ function guardDirectDestructive(opts: GlobalOptions, commandName: string): JsonO
   return guardDirectAgentAction(opts, commandName, 'destructive');
 }
 
+/** A comma-separated flag value as a list, or undefined when the flag is missing. */
+function parseIdList(value: unknown): string[] | undefined {
+  if (value === undefined || value === null || value === '') return undefined;
+  return String(value).split(',').map((item) => item.trim()).filter(Boolean);
+}
+
 function parsePlatforms(value: string): PlatformTarget[] {
   const targets = value.split(',').filter(Boolean).map((item) => {
     const [platformRaw, connectionId] = item.split(':');
@@ -507,6 +513,7 @@ export function buildProgram(buildOptions: BuildProgramOptions = {}): Command {
   hooks.command('import-cancel').requiredOption('--job-id <id>').action((opts, command) => run(command, (client) => client.hooks.cancelImport(opts.jobId), buildOptions));
 
   const videos = program.command('videos');
+  videos.command('examples').option('--request <text>').action((opts, command) => run(command, (client) => client.videos.examples({ request: opts.request }), buildOptions));
   videos.command('list')
     .option('--limit <n>')
     .option('--cursor <cursor>')
@@ -637,6 +644,21 @@ export function buildProgram(buildOptions: BuildProgramOptions = {}): Command {
     }, buildOptions));
   slideshows.command('search-photos').argument('<query>').option('--source <source>').option('--cursor <cursor>').action((query, opts, command) => run(command, (client) => client.slideshows.searchPhotos(query, { source: opts.source, cursor: opts.cursor }), buildOptions));
   slideshows.command('save-photos').requiredOption('--photos-json <json>').action((opts, command) => run(command, (client) => client.slideshows.savePhotos(JSON.parse(opts.photosJson)), buildOptions));
+  slideshows.command('templates')
+    .requiredOption('--request <text>')
+    .option('--topic <topic>')
+    .option('--promotes <promotes>')
+    .option('--niche <niche>')
+    .option('--count <n>')
+    .option('--exclude <ids>')
+    .action((opts, command) => run(command, (client) => client.slideshows.findTemplates({
+      request: opts.request,
+      topic: opts.topic,
+      promotes: opts.promotes,
+      niche: opts.niche,
+      count: opts.count ? Number(opts.count) : undefined,
+      exclude: parseIdList(opts.exclude),
+    }), buildOptions));
   slideshows.command('formats').option('--cursor <cursor>').action((opts, command) => run(command, (client) => client.slideshows.listFormats({ cursor: opts.cursor }), buildOptions));
   slideshows.command('save-format').requiredOption('--json-definition <json>').action((opts, command) => run(command, (client) => client.slideshows.saveFormat(JSON.parse(opts.jsonDefinition)), buildOptions));
   slideshows.command('archive-format').requiredOption('--format-id <id>').action((opts, command) => run(command, (client) => client.slideshows.archiveFormat(opts.formatId), buildOptions));
@@ -648,6 +670,19 @@ export function buildProgram(buildOptions: BuildProgramOptions = {}): Command {
 
   const imageGenerations = program.command('image-generations');
   imageGenerations.command('active').action((_, command) => run(command, (client) => client.imageGenerations.listActive(), buildOptions));
+  imageGenerations.command('examples')
+    .requiredOption('--request <text>')
+    .option('--topic <topic>')
+    .option('--kind <kind>')
+    .option('--count <n>')
+    .option('--exclude <ids>')
+    .action((opts, command) => run(command, (client) => client.imageGenerations.findExamples({
+      request: opts.request,
+      topic: opts.topic,
+      kind: opts.kind,
+      count: opts.count ? Number(opts.count) : undefined,
+      exclude: parseIdList(opts.exclude),
+    }), buildOptions));
   imageGenerations.command('templates').option('--category <category>').action((opts, command) => run(command, (client) => client.imageGenerations.listTemplates({ category: opts.category }), buildOptions));
   imageGenerations.command('job').requiredOption('--job-id <id>').action((opts, command) => run(command, (client) => client.imageGenerations.getJob(opts.jobId), buildOptions));
   imageGenerations.command('conversation').requiredOption('--conversation-id <id>').option('--limit <n>').option('--cursor <cursor>').action((opts, command) => run(command, (client) => client.imageGenerations.getConversation(opts.conversationId, {

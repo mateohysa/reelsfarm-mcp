@@ -131,7 +131,27 @@ export interface VideoListResult extends JsonObject {
   hasMore: boolean;
 }
 
+/** One row of example clips: every Look, the two Shots choices, or every camera move of the Videos box. */
+export interface VideoExampleGroup extends JsonObject {
+  id: 'looks' | 'shots' | 'camera';
+  title: string;
+  /** The generateVideo(...) field that each item's value goes in. */
+  field: 'look' | 'shots' | 'camera';
+  items: Array<{ id: string; value: string; title: string; description: string; videoUrl: string; posterUrl: string }>;
+}
+
+export interface VideoExamplesResult extends JsonObject {
+  groups: VideoExampleGroup[];
+  note: string;
+  planRequiredToCreate: boolean;
+}
+
 export class VideosDomain extends DomainBase {
+  /** Example clips of every Look, Shots choice and camera move (server 3.18). Free on every account. */
+  examples(params: { request?: string } = {}): Promise<VideoExamplesResult> {
+    return this.call<VideoExamplesResult>('reelsfarm_show_video_examples', params as JsonObject);
+  }
+
   list(options: PageOptions & {
     sourceType?: 'UGC_COMPOSITION' | 'SLIDESHOW' | 'GENERATED_HOOK' | 'AI_CLONE';
     category?: VideoCategory;
