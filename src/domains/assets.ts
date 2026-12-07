@@ -14,7 +14,44 @@ export interface ProductUploadFile {
   displayName?: string;
 }
 
+/** A photo to save with `saveAttachedFiles`: a chat attachment, or any HTTPS link to a PNG, JPEG or WebP. */
+export interface AttachedFile {
+  /** HTTPS download link of the photo, up to 10 MB. */
+  download_url: string;
+  /** The chat's ID of the file, or any ID of your own. */
+  file_id: string;
+  mime_type?: string;
+  file_name?: string;
+}
+
+export interface SaveAttachedFilesParams {
+  /** 1 to 6 photos. */
+  files: AttachedFile[];
+  /** product makes each photo a product, person saves it with the characters, reference (default) keeps it for other tools. */
+  purpose?: 'product' | 'person' | 'reference';
+  /** With purpose product: the product name. */
+  productName?: string;
+  /** With purpose product and productName: a short description. */
+  productDescription?: string;
+}
+
+export interface SaveAttachedFilesResult extends JsonObject {
+  files: Array<{ fileName: string | null; saved: boolean; url?: string; error?: string }>;
+  /** With purpose product: the products made from the photos. */
+  products?: Array<{ productContextId: string; name: string; imageUrl: string }>;
+  nextStep: string;
+}
+
 export class AssetsDomain extends DomainBase {
+  /**
+   * Save photos attached in a chat, or photos at HTTPS links, so other tools can use them (server 3.19). It runs
+   * without a Review confirmation, because it only stores the user's own files. Each saved photo returns a url for
+   * startImageUrl, referenceImageUrls, avatarUrl or a slide photo; purpose product also returns productContextId.
+   */
+  saveAttachedFiles(params: SaveAttachedFilesParams): Promise<SaveAttachedFilesResult> {
+    return this.call<SaveAttachedFilesResult>('reelsfarm_save_attached_files', params as unknown as JsonObject);
+  }
+
   list(category: AssetCategory, options: PageOptions = {}) {
     return this.call('reelsfarm_list_assets', { category, ...options });
   }

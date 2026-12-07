@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { AccountDomain } from '../../src/domains/account.js';
+import { AssetsDomain } from '../../src/domains/assets.js';
 import { AvatarsDomain } from '../../src/domains/avatars.js';
 import { HooksDomain } from '../../src/domains/hooks.js';
 import { ImageGenerationsDomain } from '../../src/domains/image-generations.js';
@@ -79,6 +81,23 @@ describe('generation conversation contracts', () => {
       name: 'reelsfarm_prepare_generate_avatar',
       args: { model: 'nano-banana-2-1', mode: 'reference', prompt: expect.stringMatching(/^IMAGE CATEGORY: Infographics/) },
     });
+  });
+
+  it('sends the account topic and saved chat photos to their tools', async () => {
+    const { context, calls } = createContext({ files: [], nextStep: '' });
+    await new AccountDomain(context).get({ topic: 'vitamin C serum' });
+    await new AccountDomain(context).status();
+    await new AssetsDomain(context).saveAttachedFiles({
+      files: [{ download_url: 'https://example.com/serum.png', file_id: 'file_1', mime_type: 'image/png' }],
+      purpose: 'product',
+      productName: 'Vitamin C serum',
+    });
+
+    expect(calls).toEqual([
+      { name: 'reelsfarm_get_account', args: { topic: 'vitamin C serum' } },
+      { name: 'reelsfarm_get_account', args: {} },
+      { name: 'reelsfarm_save_attached_files', args: { files: [{ download_url: 'https://example.com/serum.png', file_id: 'file_1', mime_type: 'image/png' }], purpose: 'product', productName: 'Vitamin C serum' } },
+    ]);
   });
 
   it('sends the free example requests to their tools', async () => {

@@ -115,6 +115,8 @@ export interface SlideshowTemplate extends JsonObject {
   slideCount: number;
   aspectRatio: '9:16' | '4:5' | '3:4' | '1:1';
   views: number | null;
+  /** What the slideshow promotes, such as a product, or null (server 3.19). */
+  promotes: string | null;
   slides: Array<{ url: string; width: number; height: number }>;
 }
 

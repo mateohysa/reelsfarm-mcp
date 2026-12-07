@@ -1,7 +1,17 @@
-# ReelsFarm MCP 3.18 migration
+# ReelsFarm MCP 3.20 migration
 
-SDK `3.18.0` requires ReelsFarm MCP contract `2026-11-25.1`. Code written for
-3.17 needs no changes. The server adds three read tools, so update the SDK
+SDK `3.20.0` requires ReelsFarm MCP contract `2026-12-07.1`. Code written for
+3.18 needs no changes. Server 3.19 (December 4, 2026) added two tools,
+`reelsfarm_save_attached_files` and `reelsfarm_make_from_example`. A 3.18
+client with `validateToolSurface: 'throw'` refuses to connect to a 3.19 or 3.20
+server, because it does not know these tools. Update to 3.20. The new method is
+`rf.assets.saveAttachedFiles(...)`, and `rf.account.get({ topic })` takes an
+optional topic. `reelsfarm_make_from_example` is for the server's examples card
+only, so the SDK knows its name but has no method for it.
+
+## From 3.17 to 3.18
+
+Code written for 3.17 needs no changes. The server adds three read tools, so update the SDK
 before or with a 3.18 server: a 3.17 client with `validateToolSurface: 'throw'`
 refuses to connect to a server that lists tools it does not know. The new
 methods are `rf.slideshows.findTemplates(...)`,

@@ -55,8 +55,8 @@ export const agentCommandRegistry: AgentCommandInfo[] = [
   fromTool('whoami', 'reelsfarm whoami', 'Get the authenticated ReelsFarm account.', 'reelsfarm_get_account', {
     examples: ['reelsfarm whoami --agent'],
   }),
-  fromTool('account.status', 'reelsfarm account status', 'Get account and entitlement status.', 'reelsfarm_get_account', {
-    examples: ['reelsfarm account status --agent'],
+  fromTool('account.status', 'reelsfarm account status [--topic <text>]', 'Get account and entitlement status. Without a plan, --topic (what the user promotes) adds library slideshows for products like it.', 'reelsfarm_get_account', {
+    optionalFlags: ['--topic'], examples: ['reelsfarm account status --agent', 'reelsfarm account status --topic "vitamin C serum" --agent'],
   }),
   fromTool('account.pricing', 'reelsfarm account pricing', 'Get generation credit costs and Videos workbench model limits.', 'reelsfarm_get_generation_pricing', {
     examples: ['reelsfarm account pricing --agent'],
@@ -348,6 +348,11 @@ export const agentCommandRegistry: AgentCommandInfo[] = [
   fromTool('assets.import-bulk', 'reelsfarm assets import-bulk --category <category> --items-json <json>', 'Import multiple media URLs.', 'reelsfarm_bulk_import_media', {
     requiredFlags: ['--category', '--items-json'],
     examples: ['reelsfarm assets import-bulk --category products --items-json \'[{"url":"https://example.com/a.png"}]\' --agent'],
+  }),
+  fromTool('assets.save-photos', 'reelsfarm assets save-photos --urls <urls> [--purpose <purpose>] [--product-name <name>] [--product-description <text>]', 'Save photos from HTTPS links: as products, characters or reference photos for other commands. No confirmation step.', 'reelsfarm_save_attached_files', {
+    requiredFlags: ['--urls'],
+    optionalFlags: ['--purpose', '--product-name', '--product-description'],
+    examples: ['reelsfarm assets save-photos --urls https://example.com/serum.png --purpose product --product-name "Vitamin C serum" --agent'],
   }),
   fromTool('automations.list', 'reelsfarm automations list', 'List automations.', 'reelsfarm_list_automations', {
     examples: ['reelsfarm automations list --agent'],
