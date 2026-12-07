@@ -4,7 +4,7 @@ Use the `reelsfarm` CLI to create, manage, schedule, and publish ReelsFarm UGC
 content from an AI agent. The CLI is designed for universal shell-capable agents
 such as Codex, Claude Code, OpenClaw, and similar local assistants.
 
-This skill targets SDK and server `3.18.0` with MCP contract `2026-11-25.1`.
+This skill targets SDK and server `3.20.0` with MCP contract `2026-12-07.1`.
 
 ## Install and Auth
 
@@ -205,7 +205,15 @@ reelsfarm videos examples --agent
 
 When a command answers that the account needs a plan, show the matching
 examples once and say that making one needs a plan. Pass the IDs already shown
-with `--exclude id1,id2` to get new ones.
+with `--exclude id1,id2` to get new ones. When the user said what they promote,
+pass it to `reelsfarm account status --topic "..."`: without a plan, the result's
+`startCard` names library slideshows for products like it.
+
+Save photos from HTTPS links as products, characters or reference photos:
+
+```bash
+reelsfarm assets save-photos --urls https://example.com/serum.png --purpose product --product-name "Vitamin C serum" --agent
+```
 
 Use Product and Infographics image templates:
 

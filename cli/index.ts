@@ -430,7 +430,7 @@ export function buildProgram(buildOptions: BuildProgramOptions = {}): Command {
   program.command('whoami').action((_, command) => run(command, (client) => client.account.get(), buildOptions));
 
   const account = program.command('account');
-  account.command('status').action((_, command) => run(command, (client) => client.account.status(), buildOptions));
+  account.command('status').option('--topic <text>').action((opts, command) => run(command, (client) => client.account.status({ topic: opts.topic }), buildOptions));
   account.command('pricing').action((_, command) => run(command, (client) => client.account.getGenerationPricing(), buildOptions));
 
   const avatars = program.command('avatars');
@@ -892,6 +892,17 @@ export function buildProgram(buildOptions: BuildProgramOptions = {}): Command {
   assets.command('import-bulk').requiredOption('--category <category>').requiredOption('--items-json <json>').action((opts, command) => run(command, async (client) => {
     return client.assets.importBulk({ category: opts.category, items: JSON.parse(opts.itemsJson) });
   }, buildOptions));
+  assets.command('save-photos')
+    .requiredOption('--urls <urls>')
+    .option('--purpose <purpose>')
+    .option('--product-name <name>')
+    .option('--product-description <text>')
+    .action((opts, command) => run(command, (client) => client.assets.saveAttachedFiles({
+      files: (parseIdList(opts.urls) || []).map((url, index) => ({ download_url: url, file_id: `cli-${index + 1}` })),
+      purpose: opts.purpose,
+      productName: opts.productName,
+      productDescription: opts.productDescription,
+    }), buildOptions));
 
   const automations = program.command('automations');
   automations.command('list').action((_, command) => run(command, (client) => client.automations.list(), buildOptions));

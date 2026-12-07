@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.20.0 - 2026-12-07
+
+- Match server 3.20.0 and contract `2026-12-07.1`, with 182 tools. This also
+  covers server 3.19.0 (contract `2026-12-03.1`).
+- Fix: a 3.18 client with `validateToolSurface: 'throw'` refused to connect to
+  the live server since server 3.19, because of the two new tools below.
+- `rf.assets.saveAttachedFiles({ files, purpose, productName, productDescription })`
+  saves photos from HTTPS links or chat attachments
+  (`reelsfarm_save_attached_files`, server 3.19). `purpose: 'product'` returns a
+  `productContextId` per photo. No Review confirmation.
+- `reelsfarm_make_from_example` (server 3.19) is in the tool manifest as
+  read-only. Only the server's examples card calls it, so it has no method.
+- `rf.account.get({ topic })` and `rf.account.status({ topic })` take what the
+  user promotes (server 3.20). For an account without a plan, the result's
+  `startCard` describes library slideshows for products like it.
+- `SlideshowTemplate.promotes`: what a template slideshow promotes, or null
+  (server 3.19).
+- CLI: `account status --topic <text>` and
+  `assets save-photos --urls <urls> [--purpose] [--product-name] [--product-description]`.
+- Server 3.19 changes that need no SDK change: Recreate results give each slide
+  a `previewUrl`; slideshow status results give `textCheck` notes; file links in
+  results are full signed website links that open for 7 days.
+
 ## 3.18.0 - 2026-11-26
 
 - Match server 3.18.0 and contract `2026-11-25.1`, with 180 tools.

@@ -8,8 +8,8 @@ Typed TypeScript SDK and CLI for the ReelsFarm MCP server.
 
 ## Version 3.11
 
-SDK `3.18.0` matches ReelsFarm MCP server `3.18.0` and contract
-`2026-11-25.1`. It tracks all 180 public tools. Mutation and generation results
+SDK `3.20.0` matches ReelsFarm MCP server `3.20.0` and contract
+`2026-12-07.1`. It tracks all 182 public tools. Mutation and generation results
 include explicit ReelsFarm provenance, execution state, and an `assetCreated`
 completion signal.
 
@@ -232,6 +232,28 @@ last 7 days. `examples()` returns the clips of every Look, Shots choice and
 camera move, each with the `generateVideo(...)` field and value of its style.
 Pass the IDs already shown as `exclude` to get new templates or images.
 
+`rf.account.get({ topic })` takes what the user promotes, in their own words.
+For an account without a plan, its `startCard` field then describes slideshows
+from the library for products like it (or that a question comes first, when the
+server knows no topic). Clients that support MCP Apps show these as a card.
+
+## Photos from links and chats
+
+`rf.assets.saveAttachedFiles(...)` saves photos from HTTPS links, or photos a
+user attached in a chat, so other tools can use them. It needs no Review
+confirmation, because it only stores the user's own files:
+
+    const { files, products } = await rf.assets.saveAttachedFiles({
+      files: [{ download_url: 'https://example.com/serum.png', file_id: 'serum-1' }],
+      purpose: 'product',
+      productName: 'Vitamin C serum',
+    });
+
+`purpose: 'product'` makes each photo a product and returns its
+`productContextId`. `person` saves it with the characters. `reference` (the
+default) returns a `url` for `startImageUrl`, `referenceImageUrls`, `avatarUrl`
+or a slide photo. PNG, JPEG or WebP, up to 10 MB, 1 to 6 photos.
+
 ## Image templates
 
 `rf.imageGenerations.listTemplates({ category })` returns the Product and
@@ -407,7 +429,7 @@ endpoint. The CLI also accepts `--allow-insecure-http`.
 
 The checked-in tool manifest reflects the current discoverable ReelsFarm MCP
 surface. Dashboard-only credential, webhook, and permanent-delete tools stay
-out of the public SDK catalog. The manifest check compares the 180 public SDK
+out of the public SDK catalog. The manifest check compares the 182 public SDK
 tools with the app's generated public tool reference, and the release and
 contract versions with the app MCP server, when both repositories are adjacent. Use
 npm run generate:tools against an authenticated MCP endpoint when the server
