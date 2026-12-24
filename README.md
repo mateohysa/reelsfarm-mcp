@@ -4,6 +4,8 @@
 
 # @reelsfarm/mcp-client
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mateohysa-reelsfarm-mcp-84547fa0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mateohysa-reelsfarm-mcp-84547fa0)
+
 Typed TypeScript SDK and CLI for the ReelsFarm MCP server.
 
 ## Version 3.11
